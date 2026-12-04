@@ -1,0 +1,10 @@
+# 运行时状态，不进 git
+state/
+
+node_modules/
+package.json
+package-lock.json
+
+# 本地文档不随公开仓库发布
+# 需要提交某份时显式 git add -f docs/<文件>
+docs/
