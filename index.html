@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfbfa">
+<meta name="description" content="声库：MusicFree（Music Free）插件订阅、洛雪 LX 音源、澜音 CeruMusic 插件与 Baka V2 Provider 的一站式分发站，55+ 插件，提供订阅清单、离线包与接入说明。">
+<meta name="keywords" content="MusicFree 插件, MusicFree（Music Free）插件订阅, Music Free, Music Free 插件, Music Free plugins, music free plugin, MusicFree 音源, 洛雪 LX 音源, 洛雪音源, 澜音插件, CeruMusic 插件, Baka V2 插件, Baka Provider, 音源插件, 插件订阅">
+<title>MusicFree（Music Free）插件订阅 / 洛雪 LX 音源 / 澜音 Ceru / Baka V2 插件站 · 声库</title>
+<link rel="canonical" href="https://hebijunge.github.io/musicfree-plugins/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="声库">
+<meta property="og:title" content="MusicFree（Music Free）插件订阅 / 洛雪 LX 音源 / 澜音 Ceru / Baka V2 插件站">
+<meta property="og:description" content="MusicFree（Music Free）插件订阅、洛雪 LX 音源、澜音 CeruMusic 插件与 Baka V2 Provider 的一站式分发站，55+ 插件，提供订阅清单、离线包与接入说明。">
+<meta property="og:url" content="https://hebijunge.github.io/musicfree-plugins/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MusicFree（Music Free）插件订阅 / 洛雪 LX 音源 / 澜音 Ceru / Baka V2 插件站">
+<meta name="twitter:description" content="MusicFree、洛雪 LX、澜音 CeruMusic、Baka V2 四大生态的插件订阅与安装站。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"声库","alternateName":["MusicFree（Music Free）插件订阅站","洛雪 LX 音源","澜音 CeruMusic 插件","Baka V2 Provider"],"url":"https://hebijunge.github.io/musicfree-plugins/","description":"MusicFree（Music Free）插件订阅、洛雪 LX 音源、澜音 CeruMusic 插件与 Baka V2 Provider 的一站式分发站。","inLanguage":"zh-CN"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"MusicFree（Music Free）插件订阅怎么导入？","acceptedAnswer":{"@type":"Answer","text":"打开 MusicFree，进入设置 → 插件设置 → 订阅 → +，粘贴订阅地址并保存。"}},{"@type":"Question","name":"Music Free 和 MusicFree 是同一个吗？","acceptedAnswer":{"@type":"Answer","text":"是，同一个客户端。搜索 Music Free 插件、Music Free plugins 或 MusicFree 插件都能找到本仓库。"}},{"@type":"Question","name":"洛雪 LX 音源怎么导入？","acceptedAnswer":{"@type":"Answer","text":"在洛雪或兼容 LX 协议的播放器中进入自定义源管理 → 导入 → 在线链接，粘贴 plugins/lx.plugin.js 地址。"}},{"@type":"Question","name":"澜音 CeruMusic 插件 v2 和 v3 怎么选？","acceptedAnswer":{"@type":"Answer","text":"手机版用 v2；桌面 2.5.0+ 用 v3，两者 ID 相同，v3 会覆盖升级。"}},{"@type":"Question","name":"Baka V2 Provider 怎么导入？","acceptedAnswer":{"@type":"Answer","text":"Baka 客户端进入插件管理 → 导入 Provider，粘贴 baka-list.json 或分类清单。"}}]}
+</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/index.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<div class="app">
+  <a class="star-strip" href="https://github.com/hebijunge/musicfree-plugins" target="_blank" rel="noopener" aria-label="前往 GitHub 为 musicfree-plugins 点 Star">
+    <span class="star-track"><span>觉得好用，给 musicfree-plugins 点个 Star · GitHub</span><span aria-hidden="true">觉得好用，给 musicfree-plugins 点个 Star · GitHub</span></span>
+  </a>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="声库首页"><span class="brand-mark">声</span><span><span class="brand-name">声库</span><span class="brand-sub">Plugin Archive</span></span></a>
+    <div class="top-links"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色模式">☾</button><a href="#guide" data-view="guide">接入说明</a><a href="https://github.com/hebijunge/musicfree-plugins" target="_blank" rel="noopener">GitHub</a></div>
+  </header>
+
+  <main id="top">
+    <section class="view active" id="view-sub">
+      <h1 class="tagline">选好播放器，<br>一键拿<span class="mark">订阅链接</span>。</h1>
+      <p class="tagline-sub">四个生态：MusicFree（Music Free）插件订阅 · 洛雪 LX 音源 · 澜音 CeruMusic 插件 · Baka V2 Provider</p>
+
+      <nav class="tiles" aria-label="选择插件生态">
+        <button class="tile active" data-eco="mf"><b>MusicFree</b><span id="tile-mf">— 个插件</span></button>
+        <button class="tile" data-eco="ceru"><b>澜音 Ceru</b><span id="tile-ceru">— 个 · v2/v3</span></button>
+        <button class="tile" data-eco="baka"><b>Baka V2</b><span id="tile-baka">— 个 Provider</span></button>
+        <button class="tile" data-eco="lx"><b>洛雪 LX</b><span>六源合一脚本</span></button>
+      </nav>
+
+      <section class="eco-pane active" id="pane-mf">
+        <div class="pane-head"><h2>订阅清单</h2><p>地址以 .json 结尾，复制后粘贴到播放器插件设置。</p></div>
+        <div class="steps">
+          <h3>导入步骤</h3>
+          <div class="step"><b>1</b><p><strong>打开 MusicFree</strong><br>进入「设置 → 插件设置」。</p></div>
+          <div class="step"><b>2</b><p><strong>添加订阅</strong><br>点击「订阅 → +」，选择下方分类链接。</p></div>
+          <div class="step"><b>3</b><p><strong>粘贴并更新</strong><br>粘贴地址后保存，等待插件列表更新完成。</p></div>
+        </div>
+        <div id="mf-sub-cards"></div>
+        <details class="backup"><summary>高级：全部插件与直链清单</summary><div class="backup-grid"><div class="backup-item"><b>全部插件</b><code>58 个一次装全；慢网络建议使用下方离线包。</code><div class="copy-row"><button class="mini" data-copy="mf-all">复制全部清单</button><a class="mini" href="https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/all.json" target="_blank" rel="noopener">打开</a></div></div><div class="backup-item"><b>全量备用直链</b><code>plugins.json，适合高级用户。</code><div class="copy-row"><button class="mini" data-copy="mf-plugins">复制直链清单</button><a class="mini" href="plugins.json" target="_blank" rel="noopener">打开</a></div></div></div></details>
+        <details class="backup"><summary>备用线路与加速节点</summary><div class="backup-grid" id="backup-grid"></div></details>
+
+      </section>
+
+      <section class="eco-pane" id="pane-ceru">
+        <div class="ceru-top">
+          <div><h2>澜音原生插件</h2><p>音源与 MusicFree 目录同源，格式为 .ceru.js。手机版用 v2；桌面 2.5.0+ 可用 v3，两者 ID 相同，v3 会覆盖升级。</p></div>
+          <div class="version-switch"><button class="active" data-mv="2">v2 · 全平台</button><button data-mv="3">v3 · 桌面</button></div>
+        </div>
+        <button class="dir-jump" data-view="dir" data-dir="ceru">浏览澜音插件目录并复制链接 ↘</button>
+        <div class="steps">
+          <h3>导入步骤</h3>
+          <div class="step"><b>1</b><p><strong>选版本</strong><br>手机 v2，桌面 2.5.0+ 选 v3。</p></div>
+          <div class="step"><b>2</b><p><strong>复制链接</strong><br>在插件目录中切到「澜音 Ceru」，逐条复制。</p></div>
+          <div class="step"><b>3</b><p><strong>本地导入</strong><br>插件管理 → 添加插件 → 粘贴链接或选本地文件；首次启用授予 network 权限。</p></div>
+        </div>
+        <div id="ceru-sub-cards"></div>
+      </section>
+
+      <section class="eco-pane" id="pane-baka">
+        <div class="steps">
+          <h3>导入步骤</h3>
+          <div class="step"><b>1</b><p><strong>Baka 客户端</strong><br>插件管理 → 导入 Provider → 粘贴链接或选本地 .js。</p></div>
+          <div class="step"><b>2</b><p><strong>标准 V2 容器</strong><br>首行 // @baka-provider 2，同步 CommonJS 导出，仅用官方 SDK。</p></div>
+          <div class="step"><b>3</b><p><strong>按平台选择</strong><br>目录提供 58 个平台的独立文件、版本与音质声明。</p></div>
+        </div>
+        <div id="baka-sub-cards"></div>
+        <button class="dir-jump" data-view="dir" data-dir="baka">浏览 Baka Provider 目录并复制链接 ↘</button>
+      </section>
+
+      <section class="eco-pane" id="pane-lx">
+        <div class="steps">
+          <h3>导入步骤</h3>
+          <div class="step"><b>1</b><p><strong>洛雪 Music</strong><br>设置 → 自定义源管理 → 导入 → 在线链接。</p></div>
+          <div class="step"><b>2</b><p><strong>澜音 CeruMusic</strong><br>插件管理 → 添加插件 → 粘贴链接或选本地 .js。</p></div>
+          <div class="step"><b>3</b><p><strong>授予权限</strong><br>首次启用允许 network，之后在音源处切换。</p></div>
+        </div>
+        <article class="lx-card plain"><div class="kicker">LX CUSTOM SOURCE / V1.7.0</div><h2>洛雪导入链接</h2><p>QQ、酷我、酷狗、网易云、咪咕、汽水。适用于支持洛雪 LX 协议的播放器，一次导入一个脚本。</p><code>https://ghproxy.mirror.skybyte.me/…/plugins/lx.plugin.js</code><div class="copy-row"><button class="btn accent" data-copy="lx-url">复制导入链接</button></div></article>
+      </section>
+
+      <details class="backup" open>
+        <summary>常见问题：MusicFree（Music Free）插件订阅 / 洛雪 LX 音源 / 澜音 / Baka</summary>
+        <div class="backup-grid">
+          <div class="backup-item"><b>MusicFree（Music Free）插件订阅怎么导入？</b><code>打开 MusicFree，进入设置 → 插件设置 → 订阅 → +，粘贴订阅地址并保存。</code></div>
+          <div class="backup-item"><b>Music Free 和 MusicFree 是同一个吗？</b><code>是，同一个客户端。搜索 Music Free 插件、Music Free plugins 或 MusicFree 插件都能找到本仓库。</code></div>
+          <div class="backup-item"><b>洛雪 LX 音源怎么导入？</b><code>在洛雪或兼容 LX 协议的播放器中进入自定义源管理 → 导入 → 在线链接，粘贴 plugins/lx.plugin.js 地址。</code></div>
+          <div class="backup-item"><b>澜音 CeruMusic 插件 v2 和 v3 怎么选？</b><code>手机版用 v2；桌面 2.5.0+ 用 v3，两者 ID 相同，v3 会覆盖升级。</code></div>
+          <div class="backup-item"><b>Baka V2 Provider 怎么导入？</b><code>Baka 客户端进入插件管理 → 导入 Provider，粘贴 baka-list.json 或分类清单。</code></div>
+        </div>
+      </details>
+
+    </section>
+
+      <section class="view" id="view-guide">
+        <h1 class="tagline">第一次接入？<br>按<span class="mark">播放器</span>照做。</h1>
+        <p class="tagline-sub">四个生态各自独立；选你正在用的播放器，按 3 步导入。</p>
+        <section class="steps">
+          <h3>MusicFree</h3>
+          <div class="step"><b>1</b><p><strong>打开插件设置</strong><br>设置 → 插件设置 → 订阅 → +。</p></div>
+          <div class="step"><b>2</b><p><strong>粘贴订阅</strong><br>常用平台用 sub/padao/main.json；其他分类按需选择。</p></div>
+          <div class="step"><b>3</b><p><strong>等待更新</strong><br>保存后刷新插件列表，首次启用授予网络权限。</p></div>
+          <div class="copy-row"><button class="btn accent" data-copy="url:https://hebijunge.github.io/musicfree-plugins/sub/padao/main.json">复制常用平台订阅</button><a class="btn ghost" href="sub/padao/main.json" target="_blank" rel="noopener">打开</a></div>
+        </section>
+        <section class="steps">
+          <h3>澜音 Ceru</h3>
+          <div class="step"><b>1</b><p><strong>选版本</strong><br>手机版用 v2；桌面 2.5.0+ 可用 v3。</p></div>
+          <div class="step"><b>2</b><p><strong>添加插件</strong><br>插件管理 → 添加插件 → 粘贴订阅 JSON，或导入本地 .ceru.js。</p></div>
+          <div class="step"><b>3</b><p><strong>授予权限</strong><br>首次启用允许 network，再到音源处切换。</p></div>
+          <div class="copy-row"><button class="btn accent" data-copy="url:https://hebijunge.github.io/musicfree-plugins/ceru-sub-v2-common.json">复制 v2 常用平台</button><a class="btn ghost" href="ceru-sub-v2-common.json" target="_blank" rel="noopener">打开</a></div>
+        </section>
+        <section class="steps">
+          <h3>Baka V2</h3>
+          <div class="step"><b>1</b><p><strong>导入 Provider</strong><br>插件管理 → 导入 Provider。</p></div>
+          <div class="step"><b>2</b><p><strong>粘贴链接</strong><br>粘贴 baka-list.json 或分类清单，也可选本地 .js。</p></div>
+          <div class="step"><b>3</b><p><strong>启用音源</strong><br>等待列表刷新后，在音源设置中启用需要的平台。</p></div>
+          <div class="copy-row"><button class="btn accent" data-copy="url:https://hebijunge.github.io/musicfree-plugins/baka-list.json">复制全部 Provider</button><a class="btn ghost" href="baka-list.json" target="_blank" rel="noopener">打开</a></div>
+        </section>
+        <section class="steps">
+          <h3>洛雪 LX</h3>
+          <div class="step"><b>1</b><p><strong>打开自定义源</strong><br>设置 → 自定义源管理 → 导入。</p></div>
+          <div class="step"><b>2</b><p><strong>在线链接</strong><br>粘贴 plugins/lx.plugin.js 的地址。</p></div>
+          <div class="step"><b>3</b><p><strong>启用六源</strong><br>导入后启用脚本，在音源处切换 QQ/网易云/酷狗/酷我/咪咕（改版支持汽水）。</p></div>
+          <div class="copy-row"><button class="btn accent" data-copy="url:https://hebijunge.github.io/musicfree-plugins/plugins/lx.plugin.js">复制 LX 脚本链接</button><a class="btn ghost" href="plugins/lx.plugin.js" target="_blank" rel="noopener">打开</a></div>
+        </section>
+        <details class="backup" open><summary>怎么选？</summary><div class="backup-grid">
+          <div class="backup-item"><b>MusicFree</b><code>插件生态最全，直接订阅 JSON；适合手机与 TV。</code></div>
+          <div class="backup-item"><b>澜音 Ceru</b><code>手机用 v2，桌面 2.5.0+ 用 v3；两者 ID 相同，v3 覆盖升级。</code></div>
+          <div class="backup-item"><b>Baka V2</b><code>按 Provider 独立导入，适合 Baka 客户端。</code></div>
+          <div class="backup-item"><b>洛雪 LX</b><code>一个脚本六源合一；也可订阅 lx-list.json。</code></div>
+        </div></details>
+      </section>
+
+    <section class="view" id="view-dir">
+      <div class="dir-head"><h2>插件目录</h2><span>同一批音源 · 双格式</span></div>
+      <div class="dir-toolbar">
+        <div class="dir-eco" id="dir-eco" role="group" aria-label="切换目录生态">
+          <button class="active" data-dir="mf">MusicFree</button>
+          <button data-dir="ceru">澜音 Ceru</button>
+          <button data-dir="baka">Baka V2</button>
+        </div>
+        <div class="version-switch dir-version" id="dir-version" role="group" aria-label="切换澜音版本" hidden>
+          <button class="active" data-mv="2">v2 · 全平台</button>
+          <button data-mv="3">v3 · 桌面</button>
+        </div>
+        <label class="search"><input id="dir-search" type="search" placeholder="搜索名称或版本…" autocomplete="off"><button type="button" aria-label="清空搜索">×</button></label>
+      </div>
+      <div class="filters" id="dir-filters"></div>
+      <p class="result-meta" id="dir-meta">正在读取清单…</p>
+      <div class="plugin-list" id="dir-list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </section>
+
+    <section class="view" id="view-offline">
+      <div class="dir-head"><h2>离线安装包</h2><span>下载后解压导入</span></div>
+      <p class="tagline-sub">在线订阅总超时？直接下载 zip，解压后多选 .js 文件导入。</p>
+      <section class="offline-eco"><h3>MusicFree</h3><div class="offline-grid">
+        <a class="offline-card" href="dl/mf-common-7.zip" download><b>常用平台</b><span>7 个插件 · 1.47 MB</span></a>
+        <a class="offline-card" href="dl/mf-djhq.zip" download><b>DJ 高音质</b><span>13 个插件 · 0.26 MB</span></a>
+        <a class="offline-card" href="dl/mf-dj64.zip" download><b>DJ 低音质</b><span>14 个插件 · 0.15 MB</span></a>
+        <a class="offline-card" href="dl/mf-radio.zip" download><b>有声书 / 电台</b><span>10 个插件 · 0.32 MB</span></a>
+        <a class="offline-card" href="dl/mf-music.zip" download><b>其他音乐</b><span>11 个插件 · 1.74 MB</span></a>
+        <a class="offline-card" href="dl/mf-all.zip" download><b>全部插件</b><span>58 个插件 · 4.45 MB</span></a>
+      </div></section>
+      <section class="offline-eco"><h3>澜音 Ceru v2</h3><div class="offline-grid">
+        <a class="offline-card" href="dl/ceru-v2-common.zip" download><b>常用平台</b><span>7 个插件 · 0.57 MB</span></a>
+        <a class="offline-card" href="dl/ceru-v2-djhq.zip" download><b>DJ 高音质</b><span>12 个插件 · 0.31 MB</span></a>
+        <a class="offline-card" href="dl/ceru-v2-dj64.zip" download><b>DJ 低音质</b><span>15 个插件 · 0.24 MB</span></a>
+        <a class="offline-card" href="dl/ceru-v2-radio.zip" download><b>有声书 / 电台</b><span>9 个插件 · 0.25 MB</span></a>
+        <a class="offline-card" href="dl/ceru-v2-music.zip" download><b>其他音乐</b><span>12 个插件 · 0.26 MB</span></a>
+        <a class="offline-card" href="dl/ceru-v2.zip" download><b>全部插件</b><span>55 个插件 · 1.79 MB</span></a>
+      </div></section>
+      <section class="offline-eco"><h3>澜音 Ceru v3</h3><div class="offline-grid">
+        <a class="offline-card" href="dl/ceru-v3-common.zip" download><b>常用平台</b><span>7 个插件 · 0.64 MB</span></a>
+        <a class="offline-card" href="dl/ceru-v3-djhq.zip" download><b>DJ 高音质</b><span>12 个插件 · 0.38 MB</span></a>
+        <a class="offline-card" href="dl/ceru-v3-dj64.zip" download><b>DJ 低音质</b><span>15 个插件 · 0.34 MB</span></a>
+        <a class="offline-card" href="dl/ceru-v3-radio.zip" download><b>有声书 / 电台</b><span>9 个插件 · 0.29 MB</span></a>
+        <a class="offline-card" href="dl/ceru-v3-music.zip" download><b>其他音乐</b><span>12 个插件 · 0.33 MB</span></a>
+        <a class="offline-card" href="dl/ceru-v3.zip" download><b>全部插件</b><span>55 个插件 · 2.12 MB</span></a>
+      </div></section>
+      <section class="offline-eco"><h3>Baka V2</h3><div class="offline-grid">
+        <a class="offline-card" href="dl/baka-v2-common.zip" download><b>常用平台</b><span>7 个插件 · 0.47 MB</span></a>
+        <a class="offline-card" href="dl/baka-v2-djhq.zip" download><b>DJ 高音质</b><span>12 个插件 · 0.36 MB</span></a>
+        <a class="offline-card" href="dl/baka-v2-dj64.zip" download><b>DJ 低音质</b><span>15 个插件 · 0.35 MB</span></a>
+        <a class="offline-card" href="dl/baka-v2-radio.zip" download><b>有声书 / 电台</b><span>10 个插件 · 0.31 MB</span></a>
+        <a class="offline-card" href="dl/baka-v2-music.zip" download><b>其他音乐</b><span>11 个插件 · 0.33 MB</span></a>
+        <a class="offline-card" href="dl/baka-v2.zip" download><b>全部 Provider</b><span>58 个插件 · 2.17 MB</span></a>
+      </div></section>
+      <section class="offline-eco"><h3>洛雪 LX</h3><div class="offline-grid">
+        <a class="offline-card" href="plugins/lx.plugin.js" download><b>六源合一脚本</b><span>QQ / 网易云 / 酷狗 / 酷我 / 咪咕 / 汽水</span></a>
+      </div></section>
+      <div class="offline-note">手机浏览器保存到「下载」目录后，先解压，再在 MusicFree 的「插件设置 → + → 从本地安装插件」中多选 .js 文件。</div>
+    </section>
+  </main>
+
+  <footer>声库 · MusicFree（Music Free）插件订阅 / 洛雪 LX 音源 / 澜音 CeruMusic 插件 / Baka V2 Provider<br>插件由沙箱构建并逐项自测后发布 · <a href="https://github.com/hebijunge/musicfree-plugins" target="_blank" rel="noopener">GitHub</a><br><span id="update-time"></span></footer>
+</div>
+
+<nav class="tabbar" aria-label="页面导航">
+  <button class="active" data-view="sub">订阅</button>
+  <button data-view="dir">插件目录</button>
+  <button data-view="guide">接入说明</button>
+  <button data-view="offline">离线包</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+window.COPY_URLS={
+  'mf-main':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/main.json',
+  'mf-dj':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/dj.json',
+  'mf-djhq':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/djhq.json',
+  'mf-dj64':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/dj64.json',
+  'mf-radio':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/radio.json',
+  'mf-music':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/music.json',
+  'mf-selfhosted':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/selfhosted.json',
+  'mf-overseas':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/overseas.json',
+  'mf-all':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/sub/padao/all.json',
+  'mf-plugins':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/plugins.json',
+  'baka-list-url':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/baka-list.json',
+  'ceru-v2-list':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/ceru-list.json',
+  'ceru-v3-list':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/ceru-list-v3.json',
+  'lx-url':'https://ghproxy.mirror.skybyte.me/https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/plugins/lx.plugin.js'
+};
+window.Site.ready(function(){
+  'use strict';
+  var RAW='https://raw.githubusercontent.com/hebijunge/musicfree-plugins/master/';
+  var FAST='https://ghproxy.mirror.skybyte.me/'+RAW;
+  var PAGE='https://hebijunge.github.io/musicfree-plugins/';
+  var CERU_BASE=FAST+'ceru-plugins/';
+  var BAKA_BASE=FAST+'baka-plugins/';
+  var FALLBACK=[
+    ['QQ音乐','1.9.51','qq-source.plugin.js'],
+    ['酷我音乐','1.9.47','kuwo-source.plugin.jskuwo-source.plugin.js'],
+    ['酷狗音乐','1.9.59','kugou-source.plugin.jskugou-source.plugin.js'],
+    ['咪咕音乐','1.9.39','migu-source.plugin.js'],
+    ['网易云音乐','1.9.66','netease-source.plugin.jsnetease-source.plugin.js'],
+    ['汽水音乐','1.9.60','qishui-source.plugin.js'],
+    ['B站','1.1.15','bilibili-source.plugin.js'],
+    ['番茄畅听','1.4.0','fanqie-source.plugin.js'],
+    ['番茄畅听·有声书','1.2.0','fanqie-audio-source.plugin.js'],
+    ['DJ多多','1.1.0','djduoduo-source.plugin.js'],
+    ['5sing','1.0.2','5sing-source.plugin.js'],
+    ['千千音乐','1.1.2','qianqian-source.plugin.js'],
+    ['Y2002电音','1.1.0','y2002-source.plugin.js'],
+    ['一听音乐','1.1.0','1ting-source.plugin.js'],
+    ['懒人听书','1.1.0','lrts-source.plugin.js'],
+    ['博看听书','1.0.2','bokantingshu-source.plugin.js'],
+    ['街声','1.1.1','streetvoice-source.plugin.js'],
+    ['火龙DJ','1.0.4','huolongdj-source.plugin.js'],
+    ['快音','1.0.4','kuaiyin-source.plugin.js'],
+    ['猫耳FM','1.2.0','missevan-source.plugin.js'],
+    ['DJ串烧集','1.0.1','djcsj-source.plugin.js'],
+    ['DJ秀','1.0.6','djshow.plugin.js'],
+    ['Apple Music','1.0.3','apple-music.plugin.js'],
+    ['华为音乐','1.0.4','hwmusic-source.plugin.js'],
+    ['蜻蜓FM','1.1.0','qingting-source.plugin.js'],
+    ['喜马拉雅','1.2.5','ximalaya-source.plugin.js'],
+    ['荔枝FM','1.0.3','lizhi-source.plugin.js'],
+    ['网易云电台','1.1.5','neteaseradio-source.plugin.js'],
+    ['CCTV听音','1.0.4','cctv-source.plugin.js'],
+    ['Jamendo','1.0.4','jamendo-source.plugin.js'],
+    ['自建音乐库','1.0.0','subsonic-source.plugin.js'],
+    ['YouTube Music','0.1.0','ytmusic-source.plugin.js'],
+    ['聚合','1.9.22','agg-source.plugin.js'],
+    ['JOOX音乐','1.1.6','joox-source.plugin.js'],
+    ['djuu DJ','1.2.1','djuu-source.plugin.js'],
+    ['相声评书','1.0.3','xiangsheng-pingshu-source.plugin.js'],
+    ['皮狗DJ','1.2.0','pgdjz-source.plugin.js'],
+    ['DJKK','1.2.0','djkk-source.plugin.js'],
+    ['清风DJ','1.3.0','ddddj-source.plugin.js'],
+    ['DJ766','1.4.3','dj766-source.plugin.js'],
+    ['82DJ','1.2.4','82dj-source.plugin.js'],
+    ['QQDJ','1.2.3','qqdjs-source.plugin.js'],
+    ['36DJ','1.3.0','36dj-source.plugin.js'],
+    ['宝贝DJ','1.3.1','bibdj-source.plugin.js'],
+    ['172Mix','1.3.1','172mix-source.plugin.js'],
+    ['DJ耶耶耶','1.1.2','djyyy-source.plugin.js'],
+    ['黑色音频','1.2.0','hy57-source.plugin.js'],
+    ['好听轻音乐','1.2.3','htqyy-source.plugin.js'],
+    ['我是DJ','1.2.0','54dj-source.plugin.js'],
+    ['电音阁','1.2.0','dianyinge-source.plugin.js'],
+    ['SpaceDJ','1.1.2','spacedj-source.plugin.js'],
+    ['DJ6','1.1.0','dj6-source.plugin.js'],
+    ['73DJ','1.1.0','73dj-source.plugin.js'],
+    ['MixDJ','1.1.1','mixdj-source.plugin.js'],
+    ['波比DJ','1.1.1','bobidj-source.plugin.js'],
+    ['魅力DJ','1.0.4','djmei-source.plugin.js'],
+    ['DJ娱乐','1.3.1','djyule-source.plugin.js'],
+    ['小熊电音','1.0.4','xxedm-source.plugin.js']
+  ].map(function(x){return {name:x[0],version:x[1],file:x[2]}})
+  var DEFAULT_CATS=[
+    {key:'common',label:'常用平台',short:'常用音乐',desc:'QQ、酷我、酷狗、咪咕、网易云、汽水、B站',subFile:'main.json',recommended:true},
+    {key:'djhq',label:'DJ 高音质',short:'DJ 高音质',desc:'支持 128k 及以上音质的 DJ 与电音源',subFile:'djhq.json'},
+    {key:'dj64',label:'DJ 低音质',short:'DJ 低音质',desc:'仅支持 64k / 96k 在线流的 DJ 与电音源',subFile:'dj64.json'},
+    {key:'radio',label:'有声书 / 电台',short:'听书电台',desc:'有声书、FM、播客',subFile:'radio.json'},
+    {key:'music',label:'其他音乐',short:'其它音乐',desc:'5sing、千千、Apple Music、华为、JOOX 等',subFile:'music.json'},
+    {key:'selfhosted',label:'自建音乐库',short:'自建库',desc:'Subsonic / Navidrome / Airsonic',subFile:'selfhosted.json'},
+    {key:'overseas',label:'海外平台',short:'海外平台',desc:'YouTube Music 等（需可访问 Google 的网络）',subFile:'overseas.json'},
+    {key:'all',label:'全部',short:'全部',desc:'全部插件',subFile:'all.json',filterOnly:true}
+  ];
+  var CATS=DEFAULT_CATS.slice(),CAT_LABEL={},SUB_CATS=[];
+  function deriveCats(){CAT_LABEL={};CATS.forEach(function(c){CAT_LABEL[c.key]=c.short||c.label});SUB_CATS=CATS.filter(function(c){return !c.filterOnly})}
+  deriveCats();
+  var mfItems=FALLBACK.slice(),mfCats={},dirCat='common',dirEco='mf',eco='mf',ceruItems={2:[],3:[]},bakaItems=[],ceruMv=2,dirFrame=0;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fileOf(p){return String(p.file||(p.url||'').split('/').pop()||'')}
+  function initial(name){var s=String(name||'').trim();return /^[a-zA-Z0-9]/.test(s)?s.slice(0,2).toUpperCase():s.slice(0,1)}
+  function mfCategory(p){var c=mfCats[fileOf(p)];return c&&c.category||'music'}
+  function mfTop(p){var c=mfCats[fileOf(p)];return c&&c.topQuality||''}
+  function filtered(list,cat,q,catFn){return list.filter(function(p){return (cat==='all'||catFn(p)===cat)&&(!q||(p.name+' '+p.version+' '+fileOf(p)+' '+(p.description||'')).toLowerCase().indexOf(q)>=0)})}
+  function dedupeCeru(list){var best={};list.forEach(function(p){if(!best[p.name]||String(p.description||'').length>String(best[p.name].description||'').length)best[p.name]=p});return Object.keys(best).map(function(k){return best[k]})}
+  function ceruCount(){return dedupeCeru(ceruItems[2].concat(ceruItems[3])).length}
+  function syncTiles(){document.querySelectorAll('.tiles [data-eco]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-eco')===eco)});document.querySelectorAll('.eco-pane').forEach(function(p){p.classList.toggle('active',p.id==='pane-'+eco)})}
+  function syncDirEco(){
+    document.querySelectorAll('#dir-eco [data-dir]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-dir')===dirEco)});
+    var version=document.getElementById('dir-version');
+    if(version)version.hidden=dirEco!=='ceru';
+    document.querySelectorAll('[data-mv]').forEach(function(b){b.classList.toggle('active',Number(b.getAttribute('data-mv'))===ceruMv)});
+  }
+  function syncViews(key){document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+key)});document.querySelectorAll('.tabbar [data-view]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-view')===key)});window.scrollTo({top:0,behavior:'smooth'})}
+  function renderDir(){
+    var q=document.getElementById('dir-search').value.trim().toLowerCase();
+    var isMf=dirEco==='mf',isBaka=dirEco==='baka';
+    var all=isMf?mfItems:(isBaka?bakaItems:dedupeCeru(ceruItems[ceruMv]||[]));
+    var catFn=isMf?mfCategory:function(p){return p.category||'music'};
+    var list=filtered(all,dirCat,q,catFn);
+    var box=document.getElementById('dir-list');
+    box.innerHTML=list.length?list.map(function(p){
+      if(isMf){var f=encodeURIComponent(fileOf(p));
+        return '<div class="plugin-row"><span class="avatar">'+esc(initial(p.name))+'</span><div class="p-info"><div class="plugin-name">'+esc(p.name)+'</div><div class="plugin-file">'+esc(fileOf(p))+'</div></div><span class="tag">v'+esc(p.version)+'</span>'+(mfTop(p)?'<span class="quality">'+esc(mfTop(p))+'</span>':'')+'<div class="row-actions"><a class="mini accent" href="'+FAST+'plugins/'+f+'" target="_blank" rel="noopener">下载</a><a class="mini" href="'+PAGE+'plugins/'+f+'" target="_blank" rel="noopener">备用</a></div></div>'}
+      var cf=encodeURIComponent(p.file).replace(/%2F/gi,'/');
+      var base=isBaka?BAKA_BASE:CERU_BASE;
+      return '<div class="plugin-row"><span class="avatar">'+esc(initial(p.name))+'</span><div class="p-info"><div class="plugin-name">'+esc(p.name)+'</div><div class="plugin-file">'+esc(p.file||p.description||p.id||'')+'</div></div><span class="tag">v'+esc(p.version)+'</span>'+(p.topQuality?'<span class="quality">'+esc(p.topQuality)+'</span>':'')+'<div class="row-actions"><button class="mini accent" data-ceru-file="'+esc(p.file)+'">复制链接</button><a class="mini" href="'+base+cf+'" target="_blank" rel="noopener">下载</a></div></div>'
+    }).join(''):'<div class="empty">没有匹配的插件。</div>';
+    var label=isMf?'MusicFree':(isBaka?'Baka V2':(ceruMv===3?'澜音 v3 · 桌面 2.5.0+':'澜音 v2 · 全平台'));
+    document.getElementById('dir-meta').textContent=label+' · '+CAT_LABEL[dirCat]+' '+list.length+' / '+all.length;
+    document.getElementById('tile-mf').textContent=mfItems.length+' 个插件';
+    document.getElementById('tile-ceru').textContent=ceruCount()+' 个 · v2/v3';
+    document.getElementById('tile-baka').textContent=bakaItems.length+' 个 Provider';
+  }
+  function scheduleDir(){cancelAnimationFrame(dirFrame);dirFrame=requestAnimationFrame(renderDir)}
+  function renderBackup(){
+    var rows=[
+      ['GitHub Pages · 常用平台',PAGE+'sub/githubio/main.json'],
+      ['GitHub Pages · 全部',PAGE+'sub/githubio/all.json'],
+      ['fastly · 常用平台','https://fastly.jsdelivr.net/gh/hebijunge/musicfree-plugins@master/sub/fastly/main.json'],
+      ['fastly · 全部','https://fastly.jsdelivr.net/gh/hebijunge/musicfree-plugins@master/sub/fastly/all.json'],
+      ['加速节点 01',PAGE+'plugins-proxy-01.json'],
+      ['加速节点 02',PAGE+'plugins-proxy-02.json']
+    ];
+    document.getElementById('backup-grid').innerHTML=rows.map(function(r){return '<div class="backup-item"><b>'+esc(r[0])+'</b><code>'+esc(r[1])+'</code><div class="copy-row"><button class="mini" data-copy="url:'+esc(r[1])+'">复制</button></div></div>'}).join('')
+  }
+  function subscriptionCard(cat,file,label,rec,fileLabel){
+    return '<article class="sub-card"><div class="index"><span>'+esc(cat.label)+'</span><span class="pill">'+esc(fileLabel||file.split('/').pop())+'</span></div><h3>'+esc(label||cat.label)+(rec?' <span class="rec">· 推荐</span>':'')+'</h3><p>'+esc(cat.desc)+'</p><div class="copy-row"><button class="btn" data-copy="url:'+esc(PAGE+file)+'">复制链接</button><a class="btn ghost" href="'+esc(file)+'" target="_blank" rel="noopener">打开</a></div></article>';
+  }
+  function renderCategoryFilters(){
+    var box=document.getElementById('dir-filters');if(!box)return;
+    box.innerHTML=CATS.map(function(c){return '<button class="filter'+(c.key===dirCat?' active':'')+'" data-cat="'+esc(c.key)+'">'+esc(c.short||c.label)+'</button>'}).join('');
+  }
+  function renderMfSub(){
+    var box=document.getElementById('mf-sub-cards');if(!box)return;
+    box.innerHTML=SUB_CATS.map(function(cat){
+      var count=Object.keys(mfCats).filter(function(k){return mfCats[k].category===cat.key}).length;
+      var desc=(count?count+' 个 · ':'')+cat.desc;
+      return subscriptionCard(Object.assign({},cat,{desc:desc}),'sub/padao/'+cat.subFile,cat.label,cat.recommended,cat.subFile);
+    }).join('');
+  }
+  function applyCategories(data){
+    var list=data&&Array.isArray(data.categories)?data.categories:null;
+    if(!list||!list.length)return;
+    CATS=list;deriveCats();
+    if(!CATS.some(function(c){return c.key===dirCat}))dirCat='common';
+    renderCategoryFilters();renderMfSub();renderCeruSub();renderBakaSub();renderDir();
+  }
+  function renderCeruSub(){
+    var box=document.getElementById('ceru-sub-cards');if(!box)return;
+    box.innerHTML=SUB_CATS.map(function(cat){return subscriptionCard(cat,'ceru-sub-v'+ceruMv+'-'+cat.key+'.json')}).join('')+
+      '<details class="backup"><summary>完整清单</summary><div class="backup-grid"><div class="backup-item"><b>澜音 v'+ceruMv+' 全部插件</b><code>55 个插件完整清单。</code><div class="copy-row"><button class="mini" data-copy="url:'+esc(PAGE+(ceruMv===3?'ceru-list-v3.json':'ceru-list.json'))+'">复制完整清单</button><a class="mini" href="'+(ceruMv===3?'ceru-list-v3.json':'ceru-list.json')+'" target="_blank" rel="noopener">打开</a></div></div></div></details>';
+  }
+  function renderBakaSub(){
+    var box=document.getElementById('baka-sub-cards');if(!box)return;
+    box.innerHTML=SUB_CATS.map(function(cat){return subscriptionCard(cat,'baka-list-'+cat.key+'.json')}).join('')+
+      '<details class="backup"><summary>完整清单</summary><div class="backup-grid"><div class="backup-item"><b>Baka V2 全部 Provider</b><code>58 个 Provider 完整订阅。</code><div class="copy-row"><button class="mini" data-copy="baka-list-url">复制完整清单</button><a class="mini" href="baka-list.json" target="_blank" rel="noopener">打开</a></div></div></div></details>';
+  }
+  function getJSON(url){return fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+  document.addEventListener('click',function(e){
+    var f=e.target.closest('#dir-filters .filter');
+    if(f){dirCat=f.getAttribute('data-cat');document.querySelectorAll('#dir-filters .filter').forEach(function(b){b.classList.toggle('active',b===f)});renderDir();return}
+    var de=e.target.closest('#dir-eco [data-dir]');
+    if(de){dirEco=de.getAttribute('data-dir');syncDirEco();renderDir()}
+    var v=e.target.closest('[data-view]');
+    if(v){if(v.hasAttribute('data-dir')){dirEco=v.getAttribute('data-dir');syncDirEco()}syncViews(v.getAttribute('data-view'));renderDir();return}
+    var t=e.target.closest('.tiles [data-eco]');
+    if(t){eco=t.getAttribute('data-eco');syncTiles();return}
+    var mv=e.target.closest('[data-mv]');
+    if(mv){ceruMv=Number(mv.getAttribute('data-mv'))||2;document.querySelectorAll('[data-mv]').forEach(function(b){b.classList.toggle('active',b===mv)});renderCeruSub();renderDir();return}
+    var cf=e.target.closest('[data-ceru-file]');
+    if(cf){window.Site.copy((dirEco==='baka'?BAKA_BASE:CERU_BASE)+cf.getAttribute('data-ceru-file'),cf)}
+  });
+  document.getElementById('dir-search').addEventListener('input',scheduleDir);
+  getJSON('mf-cats.json').then(function(d){(d.plugins||[]).forEach(function(p){mfCats[fileOf(p)]=p});renderMfSub();renderDir()}).catch(function(){});
+  getJSON('plugins.json').then(function(d){mfItems=(d.plugins||mfItems).filter(function(p){return fileOf(p).indexOf('lx.plugin')<0});renderDir()}).catch(function(){renderDir()});
+  getJSON('categories.json').then(applyCategories).catch(function(){});
+  getJSON('ceru-list.json').then(function(d){ceruItems[2]=d.plugins||[];renderDir()}).catch(function(){renderDir()});
+  getJSON('ceru-list-v3.json').then(function(d){ceruItems[3]=(d.plugins||[]).map(function(p){p.manifestVersion=3;return p});renderDir()}).catch(function(){renderDir()});
+  getJSON('baka-catalog.json').then(function(d){bakaItems=d.plugins||[];renderDir()}).catch(function(){renderDir()});
+  renderCategoryFilters();renderMfSub();renderBackup();renderCeruSub();renderBakaSub();syncDirEco();renderDir();
+  if(location.hash==='#guide')syncViews('guide');
+  if(location.hash==='#dir')syncViews('dir');
+  if(location.hash==='#offline')syncViews('offline');
+  document.getElementById('update-time').textContent='数据更新于 '+new Date().toLocaleString('zh-CN');
+});
+</script>
+</body>
+</html>
